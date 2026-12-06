@@ -29,7 +29,7 @@
    LAYOUT: Handy-Spalte, Tab-Leiste unten, Spiele im Vollbild */
 :root{color-scheme:light dark;
 --bg:light-dark(#F3EEE4,#151412);--card:light-dark(#FFFEFA,#24221E);--soft:light-dark(#EDE6D9,#2A2724);
---line:light-dark(#CEC3B1,#4A443D);--ink:light-dark(#121110,#F7F2E9);--mute:light-dark(#554E45,#C2B9AC);
+--line:light-dark(#CEC3B1,#4A443D);--nbl:light-dark(#6F7D96,#8E9CBA);--nalt:light-dark(#F5F0E6,#2C2A25);--ink:light-dark(#121110,#F7F2E9);--mute:light-dark(#554E45,#C2B9AC);
 --red:light-dark(#2F4B7C,#9DB8EC);--redbg:light-dark(#2F4B7C,#3E5F9A);--onred:light-dark(#FFFFFF,#FFFFFF);--redsoft:light-dark(#E3E9F4,#1E2738);--err:light-dark(#B8322A,#EC6B5F);--errbg:light-dark(#B8322A,#C2392E);--errsoft:light-dark(#F6E3DF,#3A201C);--seal:#B8322A;--gold:light-dark(#9A6B12,#E3B04B);--goldbg:light-dark(#A8771A,#B8862A);
 --hero:light-dark(#1C1B1A,#26231F);--heroink:#F3EEE4;--ok:light-dark(#2F6B57,#5DBB98);--okbg:#1F7A47;--badbg:#C0352A;--blk:light-dark(#2A2826,#0E0D0C);
 --serif:'Noto Serif SC',Georgia,serif;--cjk:'Noto Serif SC','Songti SC',serif}
@@ -100,7 +100,7 @@ h1{font-size:32px;font-weight:800}h2{font-size:20px;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .game{min-height:136px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative}
 .gi{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
-.game b{font:800 17px/1.2 var(--serif);display:block;hyphens:manual;overflow-wrap:break-word}
+.game b{font:800 17px/1.2 var(--serif);display:block;hyphens:manual;overflow-wrap:normal}
 .game small{font-size:13px;color:var(--mute)}
 .tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;border-radius:6px;padding:4px 7px}
 .tag.live{background:var(--redbg);color:var(--onred)}
@@ -226,9 +226,9 @@ nav button.on::after{display:none}
 .spad button small{font:500 10px Inter,sans-serif;color:var(--mute)}
 .spad button.done{opacity:.3}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
-.tools.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tools.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft);flex-wrap:nowrap}
-.seg button{flex:1;min-width:0;min-height:40px;border:0;border-radius:10px;background:transparent;font-weight:600;font-size:14px;line-height:1.15;color:var(--ink);padding:4px 8px;hyphens:auto;overflow-wrap:break-word}
+.seg button{flex:1;min-width:0;min-height:40px;border:0;border-radius:10px;background:transparent;font-weight:600;font-size:14px;line-height:1.15;color:var(--ink);padding:4px 8px;hyphens:manual;overflow-wrap:normal}
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12);color:var(--red)}
 .seg.wide{width:100%}
 .set .seg{margin-top:8px;flex:1 1 100%}
@@ -258,9 +258,9 @@ nav button.on::after{display:none}
 .irow.ifoc .ichip{background:var(--redbg);border-color:var(--redbg);color:#F3EEE4}
 .sashcard{display:flex;gap:14px;align-items:center}
 .sbar{height:8px;border-radius:4px;background:var(--soft);margin-top:8px;overflow:hidden}.sbar i{display:block;height:100%;border-radius:4px}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:12px}
+.ecard{flex-wrap:wrap}.ecard .tx{flex:1 1 150px;min-width:150px}.ecard>.btn{margin-left:auto}.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:12px}
 .badge{display:grid;justify-items:center;text-align:center;gap:4px;padding:12px 6px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.badge b{font-size:13px;line-height:1.2;hyphens:auto;overflow-wrap:anywhere;max-width:100%}.badge small{font-size:11px;color:var(--mute);line-height:1.3}
+.badge b{font-size:13px;line-height:1.2;hyphens:manual;overflow-wrap:normal;max-width:100%}.badge small{font-size:11px;color:var(--mute);line-height:1.3}
 .badge:not(.got) b{color:var(--mute)}
 .awards{display:grid;gap:8px;width:100%;max-width:380px;margin:6px 0}
 .award{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 14px;border-radius:16px;background:var(--card);border:2px solid #E3B04B;animation:pop .5s cubic-bezier(.2,.8,.3,1.3) .6s both}
@@ -275,7 +275,7 @@ nav button.on::after{display:none}
 .hintbox{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:2px solid var(--redbg);font-size:15px;line-height:1.45;text-align:left}
 .hintbox .kseal{min-width:38px;height:38px;font-size:22px;border-radius:9px;flex:none}
 .hintbox p{margin:0}
-.tools button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;line-height:1.15;padding:4px 6px;min-width:0;flex-wrap:wrap;text-align:center;hyphens:auto;overflow-wrap:break-word}
+.tools button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;line-height:1.15;padding:4px 6px;min-width:0;flex-wrap:wrap;text-align:center;hyphens:manual;overflow-wrap:normal}
 .tools button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .diffs{display:grid;gap:10px;width:100%;max-width:360px}
 /* Kakuro */
@@ -295,7 +295,7 @@ nav button.on::after{display:none}
 .non .rh{display:flex;justify-content:flex-end;align-items:center;gap:5px;font:700 12px Inter,sans-serif;padding-right:6px;color:var(--ink)}
 .non .ch.ok,.non .rh.ok{color:var(--mute);opacity:.5}
 .non button{aspect-ratio:1;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);padding:0;display:grid;place-items:center;color:var(--mute);font-size:16px}
-.non button.f{background:var(--ink)}
+.non button.alt{background:var(--nalt)}.non button.f{background:var(--ink)}
 .non button.t{border-top:2px solid var(--ink)}.non button.l{border-left:2px solid var(--ink)}
 .non button.r4{border-right:2px solid var(--ink)}.non button.b4{border-bottom:2px solid var(--ink)}
 /* Lichter, Memo */
@@ -342,7 +342,7 @@ nav button.on::after{display:none}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
 .opts button{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:12px}
 .lege{display:grid;gap:3px;width:100%;max-width:300px;margin:0 auto;background:var(--line);border:2.5px solid var(--ink);border-radius:8px;overflow:hidden}
-.lege button{aspect-ratio:1;border:0;background:var(--card);padding:0}
+.lege button{aspect-ratio:1;border:0;background:var(--card);padding:0;position:relative}.lege button.pv::after{content:'';position:absolute;inset:2px;border-radius:4px;background:var(--pc);opacity:.5}.lege button.pv.ok{outline:3px solid var(--red);outline-offset:-3px}.lege button.pv.no::after{opacity:.28}.lege button.pv.no{outline:2.5px dashed var(--mute);outline-offset:-3px}.lege button.pv.ov::after{background:repeating-linear-gradient(45deg,var(--mute) 0 3px,transparent 3px 7px);opacity:.6}
 .tray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
 .tray button{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:8px;display:grid;gap:2px}
 .tray button.on{border:2.5px solid var(--red);background:var(--redsoft)}
@@ -362,7 +362,7 @@ nav button.on::after{display:none}
 @media (prefers-reduced-motion:reduce){.stamp,.cdb{animation:none}}
 .lines{width:100%;max-width:380px;display:grid;gap:8px;text-align:left}
 .lines div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:15px}
-.lines b{font-variant-numeric:tabular-nums;white-space:nowrap}.lines span{min-width:0;hyphens:auto;overflow-wrap:break-word}
+.lines b{font-variant-numeric:tabular-nums;white-space:nowrap}.lines span{min-width:0;hyphens:manual;overflow-wrap:normal}
 /* Fortschritt */
 .radar svg{width:100%;height:auto;display:block}
 .fit{display:flex;align-items:center;gap:16px}
@@ -399,9 +399,9 @@ button:disabled{opacity:.4;cursor:default}
 .uform input:focus{outline:3px solid var(--red);outline-offset:1px}
 .lvs{display:grid;gap:10px}
 .lvc{display:flex;gap:14px;align-items:center;text-align:left;padding:12px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);width:100%}
-.lvc .kseal{min-width:48px;height:48px;font-size:26px;border-radius:10px;background:var(--soft);color:var(--ink)}
+.lvc .lvfig{flex:none;width:58px;height:66px;border-radius:12px;background:var(--soft);display:block;overflow:hidden}.lvc .lvfig svg{width:100%;height:100%;display:block}.lvc .lvk{font-family:var(--serif);margin-right:4px;color:var(--mute)}
 .lvc b{display:block;font:800 18px var(--serif)}.lvc small{display:block;font-size:13px;color:var(--mute);line-height:1.4}
-.lvc.on{border:2.5px solid var(--red);background:var(--redsoft)}.lvc.on .kseal{background:var(--redbg);color:#F3EEE4}
+.lvc.on{border:2.5px solid var(--red);background:var(--redsoft)}.lvc.on .lvfig{background:#F3EEE4;box-shadow:0 0 0 2px var(--redbg)}
 .ulist{display:grid;gap:10px;margin-top:20px}
 .uitem{display:flex;gap:14px;align-items:center;min-height:76px}
 .uitem .tx{flex:1}.uitem b{display:block;font:800 19px var(--serif)}.uitem small{font-size:13px;color:var(--mute)}
@@ -525,13 +525,13 @@ function loadUser(id) { uid = id; data = Object.assign(fresh(), store.get('data_
 const avatar = (u, s = 40) => `<span class="av" style="width:${s}px;height:${s}px;background:${AVCOL[u.col % AVCOL.length]};font-size:${Math.round(s * .46)}px" aria-hidden="true">${(u.name.trim()[0] || '?').toUpperCase()}</span>`;
 let form = null;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const lvCards = sel => `<div class="lvs" role="radiogroup" aria-label="Grundschwierigkeit">${LEVELS.map((l, i) => `<button class="lvc ${sel === i ? 'on' : ''}" role="radio" aria-checked="${sel === i}" data-act="flv" data-l="${i}"><span class="kseal">${l.k}</span><span><b>${l.de}</b><small>${l.py} · ${l.desc}</small></span></button>`).join('')}</div>`;
+const lvCards = sel => `<div class="lvs" role="radiogroup" aria-label="Grundschwierigkeit">${LEVELS.map((l, i) => `<button class="lvc ${sel === i ? 'on' : ''}" role="radio" aria-checked="${sel === i}" data-act="flv" data-l="${i}"><span class="lvfig" aria-hidden="true">${sage(LVP[i], i)}</span><span><b><span class="lvk">${l.k}</span> ${l.de}</b><small>${l.py} · ${l.desc}</small></span></button>`).join('')}</div>`;
 function renderWelcome() {
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
   if (!users.length && !form) form = { name: '', level: 1, edit: null };
   if (form) {
     const first = !users.length, ed = form.edit != null;
-    view.innerHTML = `<div class="intro" style="padding-top:2vh">${fig('li', 1)}
+    view.innerHTML = `<div class="intro" style="padding-top:2vh">${figL(form.level, 1)}
     <div class="say">„${first ? 'Willkommen! Ich bin Dr. Lee. Bevor wir trainieren: Wie heißt du, und wie stark möchtest du gefordert werden?' : ed ? 'Hier kannst du deinen Namen und deine Stufe ändern.' : 'Ein neuer Schüler! Wie heißt du?'}“</div></div>
     <form id="uf" class="uform" autocomplete="off">
       <label for="uname">Dein Name</label>
@@ -611,22 +611,22 @@ const BAL = { blitz: [3, 20, 90], wechsel: [5, 25, 110], farbwort: [2, 25, 90], 
 const timedScore = (t, e, pen, best, worst) => clamp((worst - (t + pen * e)) / (worst - best));
 const GAMES = [
   { id: 'sudoku', name: 'Sudoku', cat: 'logik', min: '5–20', how: 'Fülle jede Zeile, Spalte und jedes 3×3-Feld mit den Ziffern 1 bis 9.' },
-  { id: 'blitz', name: 'Blitz\u00ADrechnen', cat: 'rechnen', min: '2', how: 'Löse 20 Aufgaben so schnell du kannst. Die Antwort wird geprüft, sobald sie lang genug ist.' },
+  { id: 'blitz', name: 'Blitzrechnen', cat: 'rechnen', min: '2', how: 'Löse 20 Aufgaben so schnell du kannst. Die Antwort wird geprüft, sobald sie lang genug ist.' },
   { id: 'farbwort', name: 'Farbwort', cat: 'wahrnehmung', min: '2', how: 'Tippe die Farbe, in der das Wort geschrieben ist, nicht das Wort selbst. 20 Runden, als Lehrling 15.' },
   { id: 'zahlen', name: 'Zahlen merken', cat: 'gedaechtnis', min: '3', how: 'Ziffern erscheinen nacheinander. Tippe sie danach in der gleichen Reihenfolge ein. Jede Runde eine Ziffer mehr, zwei Fehlversuche.' },
   { id: 'killer', name: 'Killer-Sudoku', cat: 'logik', min: '10–30', how: 'Wie Sudoku, aber mit Käfigen: Die Ziffern in einem gestrichelten Käfig ergeben die kleine Summe und wiederholen sich nicht.' },
   { id: 'kakuro', name: 'Kakuro', cat: 'logik', min: '5–10', how: 'Ein Kreuzworträtsel mit Zahlen. Jede Reihe weißer Felder ergibt die Summe im dunklen Feld davor, ohne doppelte Ziffern. Oben rechts gilt nach rechts, unten links nach unten.' },
-  { id: 'nono', name: 'Nono\u00ADgramm', cat: 'logik', min: '5–10', how: 'Die Zahlen am Rand verraten, wie viele Felder nacheinander gefüllt sind. Male das versteckte Bild aus.' },
-  { id: 'wechsel', name: 'Wechsel\u00ADgeld', cat: 'rechnen', min: '3', how: 'Wie viel Rückgeld gibt es? Tippe das Rückgeld in Ziffern ein, das Komma setzt Dr. Lee selbst: Für 3,70 € tippst du 3 7 0. Zehn Einkäufe.' },
+  { id: 'nono', name: 'Nonogramm', cat: 'logik', min: '5–10', how: 'Die Zahlen am Rand verraten, wie viele Felder nacheinander gefüllt sind. Male das versteckte Bild aus.' },
+  { id: 'wechsel', name: 'Wechselgeld', cat: 'rechnen', min: '3', how: 'Wie viel Rückgeld gibt es? Tippe das Rückgeld in Ziffern ein, das Komma setzt Dr. Lee selbst: Für 3,70 € tippst du 3 7 0. Zehn Einkäufe.' },
   { id: 'ziel24', name: 'Ziel 24', cat: 'rechnen', min: '3', how: 'Verbinde die vier Zahlen mit + − × ÷ so, dass am Ende genau 24 herauskommt. Zahl, Rechenzeichen, Zahl. Fünf Runden.' },
-  { id: 'licht', name: 'Lichter\u00ADfolge', cat: 'gedaechtnis', min: '2', how: 'Felder leuchten nacheinander auf. Tippe sie in der gleichen Reihenfolge nach. Jede Runde ein Licht mehr.' },
+  { id: 'licht', name: 'Lichterfolge', cat: 'gedaechtnis', min: '2', how: 'Felder leuchten nacheinander auf. Tippe sie in der gleichen Reihenfolge nach. Jede Runde ein Licht mehr.' },
   { id: 'memo', name: 'Memo-Paare', cat: 'gedaechtnis', min: '3', how: 'Decke immer zwei Karten auf und finde die acht Paare mit möglichst wenigen Zügen.' },
-  { id: 'salat', name: 'Buchstaben\u00ADsalat', cat: 'sprache', min: '3', how: 'Die Buchstaben eines Wortes sind durcheinander. Tippe sie in der richtigen Reihenfolge. Acht Wörter.' },
+  { id: 'salat', name: 'Buchstabensalat', cat: 'sprache', min: '3', how: 'Die Buchstaben eines Wortes sind durcheinander. Tippe sie in der richtigen Reihenfolge. Acht Wörter.' },
   { id: 'kette', name: 'Wortkette', cat: 'sprache', min: '2', how: 'Wähle das Wort, das mit dem letzten Buchstaben des großen Wortes beginnt. 15 Glieder.' },
   { id: 'personen', name: 'Personen zählen', cat: 'wahrnehmung', min: '2', how: 'Leute gehen ins Haus hinein und wieder heraus. Zähle mit: Wie viele sind am Ende drin? Fünf Runden, es wird schneller.' },
   { id: 'wuerfel', name: 'Würfel falten', cat: 'raum', min: '3', how: 'Falte das Netz im Kopf zu einem Würfel. Welches Symbol liegt dem markierten Feld gegenüber? Acht Netze.' },
-  { id: 'spiegel', name: 'Spiegel\u00ADbild', cat: 'raum', min: '2', how: 'Welches Muster ist das Spiegelbild an der Linie? Zehn Runden.' },
-  { id: 'lege', name: 'Lege\u00ADpuzzle', cat: 'raum', min: '3–5', how: 'Fülle das Quadrat lückenlos mit allen Teilen. Teil wählen, mit „Drehen“ ausrichten, aufs Feld tippen. Tippen auf ein gelegtes Teil nimmt es zurück.' }
+  { id: 'spiegel', name: 'Spiegelbild', cat: 'raum', min: '2', how: 'Welches Muster ist das Spiegelbild an der Linie? Zehn Runden.' },
+  { id: 'lege', name: 'Legepuzzle', cat: 'raum', min: '3–5', how: 'Fülle das Quadrat lückenlos mit allen Teilen. Teil wählen, mit „Drehen“ ausrichten, aufs Feld tippen. Tippen auf ein gelegtes Teil nimmt es zurück.' }
 ];
 const GBY = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
@@ -753,7 +753,7 @@ function renderFortschritt() {
   const strong = have.slice(0, Math.min(2, Math.ceil(have.length / 2)));
   const weak = (have.length > 2 ? have.slice(-2).reverse() : have.length === 2 ? [have[1]] : []).filter(a => sc[a].v < 80 && have.indexOf(a) >= Math.min(2, Math.ceil(have.length / 2)));
   const verdict = v => v >= 80 ? 'Meisterlich' : v >= 60 ? 'Sehr gut' : v >= 40 ? 'Solide' : v >= 20 ? 'Ausbaufähig' : 'Am Anfang';
-  const evalCard = (a, s) => { const g = recGame(a); return `<div class="card"><div class="dot ${s ? 's' : ''}">${s ? '<span class="serif" style="font-weight:800">' + sc[a].v + '</span>' : svg(ICON[a], 20)}</div>
+  const evalCard = (a, s) => { const g = recGame(a); return `<div class="card ecard"><div class="dot ${s ? 's' : ''}">${s ? '<span class="serif" style="font-weight:800">' + sc[a].v + '</span>' : svg(ICON[a], 20)}</div>
     <div class="tx"><b>${CATNAME[a]}${sc[a] ? ' · ' + verdict(sc[a].v) : ''}</b><span>${s ? 'Deine Stärke. Halte sie mit ' + g.name + ' frisch.' : sc[a] ? sc[a].v + ' von 100. Hier bringt Übung am meisten.' : 'Noch nicht ausprobiert.'}</span></div>
     ${s ? '' : `<button class="btn sm" data-act="open" data-id="${g.id}">${g.name}</button>`}</div>`; };
   const b = data.best, L = [];
@@ -809,7 +809,7 @@ function renderProfil() {
     <div class="set"><div><b>Spieler entfernen</b><div class="mute">${esc(u.name)} und alle Daten von diesem Gerät löschen</div></div>
     ${confirmReset === 2 ? `<button class="btn sm" data-act="delu2">Wirklich entfernen</button>` : `<button class="btn ghost sm" data-act="delu">Entfernen</button>`}</div>
   </div>
-  <p class="note" style="margin-top:24px">${IS_APP ? 'Version 1.0 · Jinbu Studio' : 'Testversion 0.9.8 · 17 Übungen'} · Deine Daten bleiben nur auf diesem Gerät.</p>`;
+  <p class="note" style="margin-top:24px">${IS_APP ? 'Version 1.0 · Jinbu Studio' : 'Testversion 0.9.9 · 17 Übungen'} · Deine Daten bleiben nur auf diesem Gerät.</p>`;
 }
 function render() {
   document.documentElement.classList.toggle('calm', !!(data && data.calm));
@@ -824,7 +824,7 @@ function render() {
 
 /* ---------- Musik: ruhige, selbst erzeugte Konzentrationsmusik (pentatonisch, Guzheng- und Klangschalen-Anmutung) ---------- */
 const MUS = (() => {
-  let ctx = null, out = null, wet = null, cur = null, want = 'menu', wantId = '', curCat = 'menu', thc = null, bus = null, send = null, iv = null, next = 0, step = 0, rnd = Math.random, drone = null, fastAtk = false;
+  let ctx = null, dk = null, ducked = false, out = null, wet = null, cur = null, want = 'menu', wantId = '', curCat = 'menu', thc = null, bus = null, send = null, iv = null, next = 0, step = 0, rnd = Math.random, drone = null, fastAtk = false;
   /* Je Bildschirm eine eigene Stimmung: Grundton, Tonleiter, Tempo, Dichte, Klangfarbe */
   const TH = {
     menu: { root: 146.83, sc: [0, 2, 4, 7, 9], bpm: 50, dens: .18, bell: .22, pl: .55 },
@@ -839,7 +839,7 @@ const MUS = (() => {
   function init() {
     if (ctx) return ctx; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
     ctx = new AC(); out = ctx.createGain(); out.gain.value = 0;
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2300; out.connect(lp).connect(ctx.destination);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2300; dk = ctx.createGain(); dk.gain.value = ducked ? 0 : 1; out.connect(dk).connect(lp).connect(ctx.destination);
     const len = ctx.sampleRate * 3, ir = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
     const conv = ctx.createConvolver(); conv.buffer = ir; wet = ctx.createGain(); wet.gain.value = .5; wet.connect(conv).connect(out);
@@ -906,7 +906,9 @@ const MUS = (() => {
     if (!iv) iv = setInterval(tick, 120);
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden && ctx) ctx.suspend(); else if (ctx && data && data.music) ctx.resume(); });
-  return { theme(t, id) { want = TH[t] ? t : 'menu'; wantId = want === 'menu' ? '' : (id || ''); if (ctx || (data && data.music && MUS.ok)) apply(); }, unlock() { MUS.ok = true; apply(); }, apply, ok: false };
+  /* NU-06 (Maic 6.12.): Beim Anzählen schweigt die Musik, nur die Anzähltöne klingen. Weich aus (0,3 s), nach „Los“ weich wieder ein (1 s). */
+  function duck(on) { ducked = !!on; if (!ctx || !dk) return; const t = ctx.currentTime; dk.gain.cancelScheduledValues(t); dk.gain.setValueAtTime(dk.gain.value, t); dk.gain.linearRampToValueAtTime(on ? 0 : 1, t + (on ? .3 : 1)); }
+  return { duck, theme(t, id) { want = TH[t] ? t : 'menu'; wantId = want === 'menu' ? '' : (id || ''); if (ctx || (data && data.music && MUS.ok)) apply(); }, unlock() { MUS.ok = true; apply(); }, apply, ok: false };
 })();
 const musBtn = () => `<button class="icon mus ${data.music ? 'on' : ''}" data-act="music" aria-pressed="${!!data.music}" aria-label="Musik ${data.music ? 'ausschalten' : 'einschalten'}">${svg(data.music ? '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>' : '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/>', 20)}</button>`;
 
@@ -1034,18 +1036,39 @@ ${ln('M75 106h10M75 113h10', 2.6, GD)}
 const SAGE = {
   li: { legs: 'stand', head: [80, 60, 7], front: ['M63 100Q60 116 74 112', 'M97 100Q100 116 86 112'], hands: [[76, 110], [84, 108, 6, 9]] },
   bei: { legs: 'horse', head: [80, 62, -4], back: [], front: ['M63 100Q50 112 60 124', 'M97 100Q114 100 124 90'], hands: [[61, 126], [128, 86, 6, 10]] },
+  kampf: { legs: 'horse', head: [80, 60, 0], front: ['M63 100Q52 112 66 118', 'M97 100Q108 112 94 118'], hands: [[68, 118, 8, 7.5], [92, 118, 8, 7.5]] },
   shi: { legs: 'lunge', tilt: 9, head: [84, 62, 6], back: ['M66 102Q50 104 45 115'], front: ['M98 102L136 99'], hands: [[44, 118], [141, 98, 6, 10]], fx: ln('M152 89h8M153 99h10M152 109h8', 3, RB) },
   miao: { legs: 'jump', lift: -8, head: [80, 62, 0], front: ['M63 98Q44 86 34 68', 'M97 98Q116 86 126 68'], hands: [[32, 63], [128, 63]], fx: spark(18, 36) + spark(144, 32, 1.2) + spark(80, 10, .8) },
   hao: { legs: 'stand', head: [80, 62, -3], front: ['M63 100Q56 116 60 128', 'M97 100Q116 104 116 88'], hands: [[60, 130], [116, 84], [116, 75, 3.5, 6]], fx: spark(138, 60, .9) },
   jiayou: { legs: 'stand', head: [80, 62, -5], front: ['M63 100Q56 116 60 128', 'M97 98Q116 86 112 66'], hands: [[60, 130], [112, 62, 8, 8]], fx: ln('M124 56l7-5M126 66h9', 3, RB) },
   sigh: { legs: 'stand', head: [80, 64, 9, true], back: ['M63 100Q56 112 64 122'], front: [], top: ['M97 100Q108 116 90 112'], hands: [], topHands: [[88, 110, 7, 6]], fx: `<path d="M112 40q5 8 0 11q-5-3 0-11z" fill="#8EC5E8" stroke="${OL}" stroke-width="1.5"/>` }
 };
-function sage(p) {
-  const s = SAGE[p], [lg, sh] = LEGS[s.legs];
-  const body = `<g transform="rotate(${s.tilt || 0} 80 146)">${(s.back || []).map(d => limb(d, RB)).join('')}${BODY}${s.front.map(d => limb(d, RB)).join('')}${s.hands.map(h => hand(...h)).join('')}${head(...s.head)}${(s.top || []).map(d => limb(d, RB)).join('')}${(s.topHands || []).map(h => hand(...h)).join('')}</g>`;
+/* NU-04 (Maic 6.12.): Je Stufe eine eigene Erscheinung von Dr. Lee. Gesicht, Bart und Figur bleiben gleich.
+   徒 Lehrling: schlichtes graues Gewand, Stoffgürtel, Schriftrolle · 侠 Kämpfer: Kampfjacke mit Leder-Schulterstücken, Stirnband, umwickelte Fäuste
+   师 Meister: Kung-Fu-Stellung (Bogenstand, offene Hand), rotes Gewand mit Goldsaum. Chinesische Linie (V-12). */
+const LVP = ['li', 'kampf', 'shi'];
+const OUTFIT = [
+  { rb: '#8A847C', rbd: '#6B665F', belt: '#C9B48A', btn: '#C9B48A',
+    mid: `<g transform="rotate(-32 86 114)"><rect x="84" y="108" width="44" height="12" rx="6" fill="#F3E6C8" stroke="${OL}" stroke-width="2"/><rect x="124" y="106.5" width="7" height="15" rx="3" fill="#8A5A3C" stroke="${OL}" stroke-width="1.8"/>${ln('M96 114h22', 1.4, '#B8A27A')}</g>` },
+  { rb: '#2F4B7C', rbd: '#22385E', belt: OL, btn: '#C9B48A',
+    pads: `<path d="M50 96Q58 86 70 92L68 104Q58 106 50 104Z" fill="#8A5A3C" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><path d="M110 96Q102 86 90 92L92 104Q102 106 110 104Z" fill="#8A5A3C" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>${ln('M55 99l10-1M105 99l-10-1', 1.4, '#C08A5E')}`,
+    wrap: h => h.map(([x, y]) => `<rect x="${x - 8}" y="${y - 2.5}" width="16" height="5" rx="2" fill="#F3EEE4" stroke="${OL}" stroke-width="1.4"/>`).join(''),
+    band: ([x, y, r]) => `<g transform="rotate(${r} ${x} ${y + 26})">${ln(`M${x - 27} ${y - 8}Q${x} ${y - 17} ${x + 27} ${y - 8}`, 6.5, OL)}${ln(`M${x - 27} ${y - 8}Q${x} ${y - 17} ${x + 27} ${y - 8}`, 4, '#2F4B7C')}${ln(`M${x + 26} ${y - 9}q9 3 14 13M${x + 26} ${y - 9}q11-1 17 6`, 3.4, '#2F4B7C')}</g>` },
+  { rb: RB, rbd: RBD, belt: OL, btn: GD, trim: GD }
+];
+const bodyOf = O => `<path d="M62 94Q80 88 98 94L108 144Q80 151 52 144Z" fill="${O.rb}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M80 100L80 144" stroke="${O.rbd}" stroke-width="2"/>
+<path d="M71 92Q80 96 89 92L88 99Q80 102 72 99Z" fill="${O.rbd}" stroke="${OL}" stroke-width="2"/>
+${ln('M75 106h10M75 113h10', 2.6, O.btn)}
+<path d="M57 117Q80 123 103 117L104 126Q80 132 56 126Z" fill="${O.belt}"/><path d="M95 127l6 14l-8-3z" fill="${O.belt}"/>
+${O.trim ? ln('M54 141Q80 148 106 141', 3.4, O.trim) + ln('M72 93Q80 97 88 93', 2.2, O.trim) : ''}`;
+function sage(p, o) {
+  const s = SAGE[p], [lg, sh] = LEGS[s.legs], O = o == null ? null : OUTFIT[o], SL = O ? O.rb : RB;
+  const body = `<g transform="rotate(${s.tilt || 0} 80 146)">${(s.back || []).map(d => limb(d, SL)).join('')}${O ? bodyOf(O) : BODY}${O && O.pads ? O.pads : ''}${s.front.map(d => limb(d, SL)).join('')}${O && O.mid ? O.mid : ''}${s.hands.map(h => hand(...h)).join('')}${O && O.wrap ? O.wrap(s.hands) : ''}${head(...s.head)}${O && O.band ? O.band(s.head) : ''}${(s.top || []).map(d => limb(d, SL)).join('')}${(s.topHands || []).map(h => hand(...h)).join('')}</g>`;
   return `<svg viewBox="0 0 160 180" aria-hidden="true"><ellipse cx="80" cy="172" rx="44" ry="5" fill="rgba(0,0,0,.12)"/><g transform="translate(0 ${s.lift || 0})">${lg.map(d => limb(d, PT)).join('')}${sh.map(([x, y]) => shoe(x, y)).join('')}${body}</g>${s.fx || ''}</svg>`;
 }
 const fig = (p, sm) => `<div class="fig ${sm ? 'sm' : ''} p-${p}">${sage(p)}</div>`;
+const figL = (l, sm) => `<div class="fig ${sm ? 'sm' : ''} p-${LVP[l]}">${sage(LVP[l], l)}</div>`;
 const petals = () => `<div class="petals" aria-hidden="true">${Array.from({ length: 16 }, () => `<i style="left:${rint(2, 96)}%;animation-delay:${(Math.random() * 1.4).toFixed(2)}s;animation-duration:${(2.6 + Math.random() * 1.6).toFixed(2)}s"></i>`).join('')}</div>`;
 function countdown(cb) {
   const beats = [['礼', 'Bereit?', 'Lǐ · grüßen', 'li'], ['备', 'Achtung …', 'Bèi · bereit machen', 'bei'], ['始', 'Los!', 'Shǐ · beginnen', 'shi']], C = 578; let i = 0;
@@ -1056,11 +1079,11 @@ function countdown(cb) {
     <div class="cdk"><span class="kseal" aria-hidden="true">${k}</span><div><b>${w}</b><small>${rd}</small></div></div>
     <div class="cdsteps" aria-hidden="true">${[0, 1, 2].map(n => `<i class="${n <= i ? 'on' : ''}"></i>`).join('')}</div></div>`;
     buzz(i === 2 ? 70 : 25); SND.play('cd' + i); i++;
-    if (i < 3) later(show, 800); else later(cb, 650);
+    if (i < 3) later(show, 800); else later(() => { MUS.duck(0); cb(); }, 650);
   };
-  show();
+  MUS.duck(1); show();
 }
-function quit() { clearTimers(); G = null; render(); }
+function quit() { clearTimers(); MUS.duck(0); G = null; render(); }
 function finish(res) {
   clearTimers(); markDay(); data.plays = (data.plays || 0) + 1; data.played = data.played || {}; data.played[G.id] = 1; save();
   if (res.score != null) { data.scores.push({ g: G.id, c: GBY[G.id].cat, s: Math.round(res.score * 100) / 100, d: today() }); data.scores = data.scores.slice(-400); save(); }
@@ -1159,7 +1182,7 @@ function quizRender() {
 function quizKey(d) {
   if (G.lock) return; const t = G.tasks[G.i];
   if (d === 'del') { G.inp = G.inp.slice(0, -1); return quizRender(); }
-  if (d !== 'ok') { if (G.inp === '' && d === '0' && t.ans !== 0) return; if (G.inp.length < 6) G.inp += d; return quizRender(); }
+  if (d !== 'ok') { if (G.inp === '' && d === '0' && t.ans !== 0) return; /* NU-08: Eingabe nicht endlos lang (Reddit-Tester tippte 99999) – höchstens eine Stelle mehr als die Lösung, mindestens 3 */ if (G.inp.length < Math.max(3, String(t.ans).length + 1)) G.inp += d; else { buzz(25); SND.play('nope'); } return quizRender(); }
   if (G.inp === '') return;
   const ok = +G.inp === t.ans;
   if (ok) G.fb = ['good', 'Richtig']; else { G.err++; buzz(90); G.fb = ['bad', t.txt]; }
@@ -1456,30 +1479,52 @@ function genLege(n, k) {
 }
 const LEGES = [[[4, 3], [4, 4], [4, 4]], [[4, 4], [4, 4], [5, 5]], [[5, 5], [5, 5], [6, 6]]];
 function legeStart() { G.r = 0; countdown(() => { startTimer(); legeNew(); }); }
-function legeNew() { const [n, k] = LEGES[lv()][G.r]; G.n = n; G.pcs = genLege(n, k); G.sel = 0; legeRender(); }
+function legeNew() { const [n, k] = LEGES[lv()][G.r]; G.n = n; G.pcs = genLege(n, k); G.sel = 0; G.pv = null; legeRender(); }
 function legeBoard() { const b = Array(G.n * G.n).fill(-1); G.pcs.forEach((p, i) => { if (p.at) p.cells.forEach(([r, c]) => { b[(p.at[0] + r) * G.n + p.at[1] + c] = i; }); }); return b; }
+/* NU-03 (Maic 6.12.): Legen mit Vorschau. Tippen ins Feld zeigt einen Schatten des Teils (Mitte des Teils = getipptes Feld, am Rand eingepasst).
+   Passt es: Indigo-Umriss. Passt es nicht: grau gestrichelt mit Grund. Nochmal auf den Schatten tippen oder „Hier legen“ legt das Teil. */
+function legeAt(p, i) {
+  const n = G.n, h = Math.max(...p.cells.map(c => c[0])) + 1, w = Math.max(...p.cells.map(c => c[1])) + 1;
+  const cr = (h - 1) / 2, cc = (w - 1) / 2, mid = p.cells.reduce((a, q) => Math.hypot(q[0] - cr, q[1] - cc) < Math.hypot(a[0] - cr, a[1] - cc) ? q : a);
+  const r0 = clamp2(((i / n) | 0) - mid[0], 0, n - h), c0 = clamp2(i % n - mid[1], 0, n - w);
+  return [r0, c0];
+}
+const clamp2 = (v, a, b) => Math.max(a, Math.min(b, v));
+function legePv() {
+  if (!G.pv || G.sel < 0) return null; const p = G.pcs[G.sel], b = legeBoard(), n = G.n, [r0, c0] = G.pv.at;
+  const cells = p.cells.map(([r, c]) => (r0 + r) * n + c0 + c), fits = cells.every(k => b[k] < 0);
+  return { cells, fits };
+}
 function legeRender(msg) {
   setSub(`Puzzle ${Math.min(G.r + 1, 3)} / 3`);
-  const b = legeBoard();
+  const b = legeBoard(), pv = legePv(), sp = G.sel >= 0 ? G.pcs[G.sel] : null;
   const tray = G.pcs.map((p, i) => { if (p.at) return ''; const h = Math.max(...p.cells.map(c => c[0])) + 1, w = Math.max(...p.cells.map(c => c[1])) + 1; let cells = '';
     for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) cells += p.cells.some(q => q[0] === r && q[1] === c) ? `<i style="background:${p.col}"></i>` : '<i></i>';
-    return `<button class="${G.sel === i ? 'on' : ''}" data-act="lsel" data-i="${i}" style="grid-template-columns:repeat(${w},18px)" aria-label="Teil ${i + 1}">${cells}</button>`; }).join('');
-  stage().innerHTML = `<div class="lege" style="grid-template-columns:repeat(${G.n},minmax(0,1fr))">${b.map((o, i) => `<button data-act="lcell" data-i="${i}" style="${o >= 0 ? 'background:' + G.pcs[o].col : ''}" aria-label="Feld ${i + 1}${o >= 0 ? ', belegt' : ''}"></button>`).join('')}</div>
-  <div class="fb ${msg ? msg[0] : ''}">${msg ? msg[1] : G.sel >= 0 ? 'Tippe aufs Feld, wo das Teil hin soll' : 'Wähle ein Teil'}</div>
-  <div class="tray">${tray}</div><div class="tools t2" style="max-width:300px;margin:12px auto 0"><button data-act="lrot">Drehen</button><button data-act="lreset">Neu legen</button></div>`;
+    return `<button class="${G.sel === i ? 'on' : ''}" data-act="lsel" data-i="${i}" style="grid-template-columns:repeat(${w},18px)" aria-label="Teil ${i + 1}${G.sel === i ? ', ausgewählt' : ''}">${cells}</button>`; }).join('');
+  const cellHtml = b.map((o, i) => { const inPv = pv && pv.cells.includes(i);
+    const st = o >= 0 ? `background:${G.pcs[o].col}` : inPv ? `--pc:${sp.col}` : '';
+    const cls = inPv ? (pv.fits ? 'pv ok' : 'pv no') + (o >= 0 ? ' ov' : '') : '';
+    return `<button class="${cls}" data-act="lcell" data-i="${i}" style="${st}" aria-label="Feld ${i + 1}${o >= 0 ? ', belegt' : ''}${inPv ? ', Vorschau' : ''}"></button>`; }).join('');
+  const hint = msg ? msg[1] : G.sel < 0 ? 'Wähle unten ein Teil' : !pv ? 'Tippe ins Feld – du siehst sofort, wo das Teil landet' : pv.fits ? 'Passt! Nochmal tippen oder „Hier legen“' : 'Überdeckt ein anderes Teil – tippe woanders hin oder drehe';
+  stage().innerHTML = `<div class="lege" style="grid-template-columns:repeat(${G.n},minmax(0,1fr))">${cellHtml}</div>
+  <div class="fb ${msg ? msg[0] : ''}">${hint}</div>
+  <div class="tray">${tray}</div><div class="tools ${pv ? 't3' : 't2'}" style="max-width:${pv ? 360 : 300}px;margin:12px auto 0"><button data-act="lrot">Drehen</button>${pv ? `<button class="${pv.fits ? 'on' : ''}" data-act="lput">Hier legen</button>` : ''}<button data-act="lreset">Neu legen</button></div>`;
 }
-function legeCell(i) {
-  const b = legeBoard(), n = G.n;
-  if (b[i] >= 0) { G.pcs[b[i]].at = null; G.sel = b[i]; SND.play('erase'); return legeRender(); }
-  if (G.sel < 0 || G.pcs[G.sel].at) return;
-  const p = G.pcs[G.sel], r0 = ((i / n) | 0) - p.cells[0][0], c0 = i % n - p.cells[0][1];
-  const fits = p.cells.every(([r, c]) => { const rr = r0 + r, cc = c0 + c; return rr >= 0 && rr < n && cc >= 0 && cc < n && b[rr * n + cc] < 0; });
-  if (!fits) { buzz(60); SND.play('nope'); return legeRender(['bad', 'Passt dort nicht']); }
-  p.at = [r0, c0]; SND.play('stone');
+function legePut() {
+  const pv = legePv(); if (!pv) return;
+  if (!pv.fits) { buzz(60); SND.play('nope'); return legeRender(['bad', 'Passt dort nicht – es überdeckt ein anderes Teil']); }
+  const p = G.pcs[G.sel]; p.at = G.pv.at; G.pv = null; SND.play('stone');
   G.sel = G.pcs.findIndex(q => !q.at);
   if (G.sel < 0) { G.r++; if (G.r >= 3) { legeRender(); const t = elapsed(); G.lock = true; return solvedThen('.lege', () => finish({ score: clamp((BAL.lege[0] - t) / BAL.lege[1]), big: fmt(t), lbl: 'für 3 Puzzles', best: ['lege', Math.round(t), true] })); }
     legeRender(['good', 'Geschafft! Nächstes Puzzle …']); return later(legeNew, 900); }
   legeRender();
+}
+function legeCell(i) {
+  const b = legeBoard(), pv = legePv();
+  if (pv && pv.cells.includes(i)) return legePut();
+  if (b[i] >= 0) { G.pcs[b[i]].at = null; G.sel = b[i]; G.pv = null; SND.play('erase'); return legeRender(); }
+  if (G.sel < 0 || G.pcs[G.sel].at) return;
+  G.pv = { at: legeAt(G.pcs[G.sel], i), i }; SND.play('sel'); legeRender();
 }
 
 /* ---------- Ziel 24 ---------- */
@@ -1756,8 +1801,15 @@ function nRender() {
   for (let r = 0; r < NN; r++) {
     h += `<div class="rh ${same(clueOf(N.row(f, r)), N.rows[r]) ? 'ok' : ''}">${N.rows[r].map(n => `<span>${n}</span>`).join('')}</div>`;
     for (let c = 0; c < NN; c++) { const i = r * NN + c, v = N.val[i];
-      const cl = [v === 1 ? 'f' : '', r === 0 ? 't' : '', c === 0 ? 'l' : '', c % BL() === BL() - 1 || c === NN - 1 ? 'r4' : '', r % BL() === BL() - 1 || r === NN - 1 ? 'b4' : ''].join(' ');
-      h += `<button class="${cl}" data-act="ncell" data-i="${i}" aria-label="Zeile ${r + 1} Spalte ${c + 1}${v === 1 ? ' gefüllt' : v === 2 ? ' leer markiert' : ''}">${v === 2 ? '×' : ''}</button>`; }
+      /* NU-07 (Maic 6.12.): Fugen statt Linien. Zwischen zwei Steinen überall dieselbe dunkle Fuge; die Blockgrenze wird nur auf der leeren Seite gezeichnet
+         und hat nie die Farbe der Steine. Leere Blöcke sind dezent abwechselnd getönt, damit die Einteilung lesbar bleibt. */
+      const bl = BL(), fl = k => N.val[k] === 1, sh = [];
+      if (c < NN - 1 && c % bl === bl - 1 && v !== 1) sh.push('inset -2px 0 0 var(--nbl)');
+      if (c > 0 && c % bl === 0 && v !== 1 && fl(i - 1)) sh.push('inset 2px 0 0 var(--nbl)');
+      if (r < NN - 1 && r % bl === bl - 1 && v !== 1) sh.push('inset 0 -2px 0 var(--nbl)');
+      if (r > 0 && r % bl === 0 && v !== 1 && fl(i - NN)) sh.push('inset 0 2px 0 var(--nbl)');
+      const cl = [v === 1 ? 'f' : '', ((r / bl | 0) + (c / bl | 0)) % 2 ? 'alt' : '', r === 0 ? 't' : '', c === 0 ? 'l' : '', c === NN - 1 ? 'r4' : '', r === NN - 1 ? 'b4' : ''].join(' ');
+      h += `<button class="${cl}" ${sh.length ? `style="box-shadow:${sh.join(',')}"` : ''} data-act="ncell" data-i="${i}" aria-label="Zeile ${r + 1} Spalte ${c + 1}${v === 1 ? ' gefüllt' : v === 2 ? ' leer markiert' : ''}">${v === 2 ? '×' : ''}</button>`; }
   }
   stage().innerHTML = `<div class="non" style="grid-template-columns:auto repeat(${NN},minmax(0,1fr))">${h}</div>
   <div class="tools"><button class="${N.mode === 1 ? 'on' : ''}" data-act="nmode" data-m="1">Füllen</button><button class="${N.mode === 2 ? 'on' : ''}" data-act="nmode" data-m="2">Kreuz ×</button><button data-act="nhint">Tipp</button></div>
@@ -1962,7 +2014,32 @@ function renderIntro() {
   <div style="display:flex;gap:10px;margin-top:10px">${last ? '' : `<button class="btn ghost" data-act="introend">Passen</button>`}<button class="btn" data-act="intronext" style="min-width:150px">${last ? 'Los geht\'s' : 'Weiter'}</button></div></div>`;
 }
 
+/* ---------- NU-05 (Maic 6.12.): Kein Wort bricht mitten im Wort um ----------
+   Passt ein Wort nicht in seinen Knopf oder sein Kärtchen, wird die Schrift dieses Elements schrittweise kleiner (bis 75 %, nie unter 11 px).
+   Erst wenn das nicht reicht, darf das Wort umbrechen – damit es nie über den Rand ragt (V-09). */
+const FITSEL = 'button,.game b,.badge b,.badge small,.tx b,.tx small,.lvc b,.card b,.card span,.card div,.ring b,h1,h2,.fb,.lbl,.say';
+function wordBad(el) {
+  const R = el.getBoundingClientRect(); if (!R.width) return false;
+  const wk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), rg = document.createRange(); let n;
+  while ((n = wk.nextNode())) { const t = n.textContent, re = /[^\s\u2014\u2013\/·-]{5,}/g; let m;
+    while ((m = re.exec(t))) { rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const rs = [...rg.getClientRects()].filter(x => x.width > .5); if (!rs.length) continue;
+      if (rs.some(x => Math.abs(x.top - rs[0].top) > 2) || rs.some(x => x.right > R.right + 1 || x.left < R.left - 1)) return true; } }
+  return false;
+}
+function fitWords(root) {
+  root.querySelectorAll(FITSEL).forEach(el => {
+    if (el.dataset.fit) return; el.dataset.fit = 1; if (!wordBad(el)) return;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    for (let k = 1; k <= 9; k++) { const v = Math.max(11, fs * (1 - .042 * k)); el.style.fontSize = v.toFixed(1) + 'px'; if (!wordBad(el) || v <= 11) break; }
+    if (wordBad(el)) el.style.overflowWrap = 'anywhere';
+  });
+}
+new MutationObserver(() => { if (fitWords.q) return; fitWords.q = requestAnimationFrame(() => { fitWords.q = 0; fitWords(document.body); }); }).observe(document.body, { childList: true, subtree: true });
+addEventListener('resize', () => { document.querySelectorAll('[data-fit]').forEach(el => { delete el.dataset.fit; el.style.fontSize = ''; el.style.overflowWrap = ''; }); fitWords(document.body); });
+
 /* ---------- Gehirnalter als Bild teilen ---------- */
+/* NU-01 (Maic 3.12.): Jeder geteilte Text enthält den Link zur App. Dauerhafte Weiterleitungsseite (Test-Anmeldung, iPhone-Version, später Play Store). */
+const APPLINK = 'https://jinbustudio.github.io/dr-lee/';
 async function shareAge(age, pose) {
   try {
     toast('Dr. Lee malt dein Bild …');
@@ -1985,8 +2062,8 @@ async function shareAge(age, pose) {
     c.textAlign = 'center'; c.fillStyle = '#5E564C'; c.font = '400 34px Inter, sans-serif'; c.fillText(new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, 1140);
     c.fillStyle = '#B8322A'; rr(820, 760, 120, 120, 24); c.fill(); c.fillStyle = '#F3EEE4'; c.font = '900 80px "Noto Serif SC", serif'; c.fillText('理', 880, 850);
     c.fillStyle = '#FFF7E6'; c.font = '700 54px "Noto Serif SC", serif'; c.fillText('Dr. Lee · Gehirnjogging', W / 2, 92);
-    c.font = '600 38px Inter, sans-serif'; c.fillStyle = '#F5C451'; c.fillText('Wie alt ist dein Kopf? Mach den Test!', W / 2, 1290);
-    const text = `Mein Gehirnalter heute: ${age} Jahre. Wie alt ist dein Kopf? Teste es mit Dr. Lee Gehirnjogging.`;
+    c.font = '600 38px Inter, sans-serif'; c.fillStyle = '#F5C451'; c.fillText('Wie alt ist dein Kopf? Mach den Test!', W / 2, 1272); c.font = '400 28px Inter, sans-serif'; c.fillStyle = 'rgba(255,247,230,.75)'; c.fillText('jinbustudio.github.io/dr-lee', W / 2, 1320);
+    const text = `Mein Gehirnalter heute: ${age} Jahre. Wie alt ist dein Kopf? Teste es mit Dr. Lee Gehirnjogging: ${APPLINK}`;
     const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
     if (IS_APP && CAP.Filesystem && CAP.Share) {
       const b64 = cv.toDataURL('image/png').split(',')[1];
@@ -2061,10 +2138,11 @@ const ACT = {
   kette: d => kettePick(d.w),
   wpick: d => wPick(+d.s),
   sppick: d => spPick(+d.k),
-  lsel: d => { G.sel = +d.i; SND.play('sel'); legeRender(); },
+  lsel: d => { G.sel = +d.i; G.pv = null; SND.play('sel'); legeRender(); },
+  lput: () => legePut(),
   lcell: d => legeCell(+d.i),
-  lrot: () => { if (G.sel >= 0 && !G.pcs[G.sel].at) { G.pcs[G.sel].cells = rot(G.pcs[G.sel].cells); SND.play('turn'); legeRender(); } },
-  lreset: () => { G.pcs.forEach(p => p.at = null); G.sel = 0; legeRender(); },
+  lrot: () => { if (G.sel >= 0 && !G.pcs[G.sel].at) { G.pcs[G.sel].cells = rot(G.pcs[G.sel].cells); if (G.pv) G.pv.at = legeAt(G.pcs[G.sel], G.pv.i); SND.play('turn'); legeRender(); } },
+  lreset: () => { G.pcs.forEach(p => p.at = null); G.sel = 0; G.pv = null; legeRender(); },
   n24: d => { SND.play('key', d.i); z24Num(+d.i); },
   op24: d => { if (G.s1 < 0) return z24Render(['bad', 'Erst eine Zahl wählen']); G.op = d.o; SND.play('sel'); z24Render(); },
   undo24: () => { if (G.hist.length) G.nums = G.hist.pop(); G.s1 = -1; G.op = null; z24Render(); },
